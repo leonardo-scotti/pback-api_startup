@@ -115,9 +115,13 @@ const createCustomer = (newCustomer) => {
     const tamArray = customers.length;
     const newId = tamArray > 0 ? customers[tamArray - 1].id + 1 : 1;
 
+    const now = new Date();
+
     const customerWithId = {
         id: newId,
-        ...newCustomer
+        ...newCustomer,
+        registerDate: now.toISOString(),
+        active: true
     }
 
     customers.push(customerWithId);
