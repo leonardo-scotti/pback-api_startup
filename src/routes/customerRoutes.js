@@ -5,3 +5,23 @@
  * Autor: Leonardo Scotti
  * Versão: 1.0
  ****************************************************************/
+
+const express = require('express');
+
+const CUSTOMERSCONTROLLER = require('../controller/customerController');
+
+const Router = express.Router();
+
+Router.get('/list', CUSTOMERSCONTROLLER.getAllCustomers);
+
+Router.get('/id/:id', CUSTOMERSCONTROLLER.getCustomerById);
+
+Router.get('/name/:name', CUSTOMERSCONTROLLER.getCustomerByName);
+
+Router.post('/', CUSTOMERSCONTROLLER.createCustomer);
+
+Router.put('/', CUSTOMERSCONTROLLER.updateCustomer);
+
+Router.delete('/:id', CUSTOMERSCONTROLLER.deleteCustomer);
+
+module.exports = Router;

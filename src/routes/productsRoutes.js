@@ -5,3 +5,23 @@
  * Autor: Leonardo Scotti
  * Versão: 1.0
  ****************************************************************/
+
+const express = require('express');
+
+const PRODUCTSCONTROLLER = require('../controller/productsController');
+
+const Router = express.Router();
+
+Router.get('/list', PRODUCTSCONTROLLER.getAllProducts);
+
+Router.get('/:id', PRODUCTSCONTROLLER.getProductById);
+
+Router.get('/:name', PRODUCTSCONTROLLER.getProductByName);
+
+Router.post('/', PRODUCTSCONTROLLER.createProduct);
+
+Router.put('/', PRODUCTSCONTROLLER.updateProduct);
+
+Router.delete('/:id', PRODUCTSCONTROLLER.deleteProduct);
+
+module.exports = Router;
