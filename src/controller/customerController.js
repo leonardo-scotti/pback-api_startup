@@ -46,7 +46,7 @@ const createCustomer = (req, res) => {
 
     if (!name || !email || !telephone || !address) {
         res.status(400).json({
-            message: 'Nome e email são obrigatórios!'
+            message: 'Todas as informações devem ser enviadas corretamente!'
         });
     } else {
         const newCustomer = CUSTOMERSMODEL.createCustomer({ name, email, telephone, address });
