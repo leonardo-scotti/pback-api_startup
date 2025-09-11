@@ -8,7 +8,7 @@
 
 const express = require('express');
 
-const CUSTOMERSCONTROLLER = require('../controller/customerController');
+const CUSTOMERSCONTROLLER = require('../controller/customersController');
 
 const Router = express.Router();
 

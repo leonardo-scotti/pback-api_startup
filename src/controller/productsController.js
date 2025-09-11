@@ -56,14 +56,14 @@ const createProduct = (req, res) => {
 }
 
 const updateProduct = (req, res) => {
-    const { name, description, price, category, stock, active } = req.body;
+    const { id, name, description, price, category, stock, active } = req.body;
 
-    if (!name || !description || !price || !category || !stock || !active) {
+    if (!id ||!name || !description || !price || !category || !stock || !active) {
         return res.status(400).json({
             message: 'Todas as informações devem ser enviadas (name, description, price, category, stock e active)!'
         });
     } else {
-        const dataProduct = PRODUCTSMODEL.updateProduct({ name, description, price, category, stock, active });
+        const dataProduct = PRODUCTSMODEL.updateProduct({ id, name, description, price, category, stock, active });
 
         return res.status(201).json(dataProduct);
     }

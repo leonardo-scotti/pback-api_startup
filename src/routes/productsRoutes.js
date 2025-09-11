@@ -14,9 +14,9 @@ const Router = express.Router();
 
 Router.get('/list', PRODUCTSCONTROLLER.getAllProducts);
 
-Router.get('/:id', PRODUCTSCONTROLLER.getProductById);
+Router.get('/id/:id', PRODUCTSCONTROLLER.getProductById);
 
-Router.get('/:name', PRODUCTSCONTROLLER.getProductByName);
+Router.get('/name/:name', PRODUCTSCONTROLLER.getProductByName);
 
 Router.post('/', PRODUCTSCONTROLLER.createProduct);
 

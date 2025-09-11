@@ -7,7 +7,7 @@
 
 const express = require('express');
 
-const CUSTOMERROUTES = require('./src/routes/customerRoutes');
+const CUSTOMERROUTES = require('./src/routes/customersRoutes');
 const PRODUCTSROUTES = require('./src/routes/productsRoutes');
 
 const App = express();
@@ -20,7 +20,7 @@ App.get('/api', (req, res) => {
 });
 
 App.use('/api/customers', CUSTOMERROUTES);
-App.use('api/products', PRODUCTSROUTES);
+App.use('/api/products', PRODUCTSROUTES);
 
 App.listen(Porta, () => {
     console.log(`Servidor rodando em http://localhost:${Porta}`);
